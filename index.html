@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScribeAI - Premium AI Social Media Manager</title>
+    <!-- Google Fonts: Plus Jakarta Sans for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN for stunning charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons for premium modern iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <i data-lucide="sparkles" class="logo-icon animate-pulse"></i>
+                    <span class="brand-name">Scribe<span>AI</span></span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#dashboard" class="menu-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="#creator" class="menu-item" data-view="creator">
+                    <i data-lucide="pen-tool"></i>
+                    <span class="menu-text">AI Creator</span>
+                </a>
+                <a href="#calendar" class="menu-item" data-view="calendar">
+                    <i data-lucide="calendar"></i>
+                    <span class="menu-text">Calendar</span>
+                </a>
+                <a href="#analytics" class="menu-item" data-view="analytics">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span class="menu-text">Analytics</span>
+                </a>
+                <a href="#settings" class="menu-item" data-view="settings">
+                    <i data-lucide="settings"></i>
+                    <span class="menu-text">Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="credits-badge">
+                    <div class="credits-info">
+                        <span class="credits-label">AI Credits</span>
+                        <span class="credits-count" id="credits-display">85 / 100</span>
+                    </div>
+                    <div class="credits-bar-container">
+                        <div class="credits-bar" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="user-profile-summary">
+                    <img src="/src/assets/mock_avatar.jpg" alt="User Avatar" class="user-avatar-small">
+                    <div class="user-details">
+                        <span class="user-name">Alex Rivera</span>
+                        <span class="user-role">Brand Manager</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 id="page-title" class="page-title">Dashboard</h1>
+                    <p id="page-subtitle" class="page-subtitle">Welcome back, Alex. Here is your brand's overview today.</p>
+                </div>
+                <div class="header-right">
+                    <div class="status-indicator-badge connected">
+                        <span class="pulse-dot"></span>
+                        <span class="status-text">3 Channels Connected</span>
+                    </div>
+                    <button class="btn btn-icon notification-btn" id="notification-trigger">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    <div class="divider"></div>
+                    <button class="btn btn-primary btn-with-icon" id="quick-create-btn">
+                        <i data-lucide="plus"></i>
+                        <span>New Post</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Page Views Container -->
+            <div class="view-viewport">
+                
+                <!-- 1. Dashboard View -->
+                <section id="view-dashboard" class="page-view">
+                    <!-- KPI Metrics Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-panel animate-fade-in">
+                            <div class="metric-header">
+                                <div class="metric-icon-box twitter">
+                                    <i data-lucide="users"></i>
+                                </div>
+                                <span class="trend positive"><i data-lucide="trending-up"></i> +12.4%</span>
+                            </div>
+                            <div class="metric-body">
+                                <h3 class="metric-value">48.2K</h3>
+                                <p class="metric-label">Total Audience Reach</p>
+                            </div>
+                            <div class="metric-footer">
+                                <span>Across all connected channels</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass-panel animate-fade-in" style="animation-delay: 0.1s;">
+                            <div class="metric-header">
+                                <div class="metric-icon-box linkedin">
+                                    <i data-lucide="thumbs-up"></i>
+                                </div>
+                                <span class="trend positive"><i data-lucide="trending-up"></i> +8.1%</span>
+                            </div>
+                            <div class="metric-body">
+                                <h3 class="metric-value">5.8%</h3>
+                                <p class="metric-label">Average Engagement</p>
+                            </div>
+                            <div class="metric-footer">
+                                <span>+1.2% from previous week</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass-panel animate-fade-in" style="animation-delay: 0.2s;">
+                            <div class="metric-header">
+                                <div class="metric-icon-box instagram">
+                                    <i data-lucide="image"></i>
+                                </div>
+                                <span class="trend neutral">0.0%</span>
+                            </div>
+                            <div class="metric-body">
+                                <h3 class="metric-value">12</h3>
+                                <p class="metric-label">Scheduled Posts</p>
+                            </div>
+                            <div class="metric-footer">
+                                <span>Next post in 2h 15m</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass-panel animate-fade-in" style="animation-delay: 0.3s;">
+                            <div class="metric-header">
+                                <div class="metric-icon-box accent">
+                                    <i data-lucide="zap"></i>
+                                </div>
+                                <span class="trend positive"><i data-lucide="trending-up"></i> +24%</span>
+                            </div>
+                            <div class="metric-body">
+                                <h3 class="metric-value">1,402</h3>
+                                <p class="metric-label">AI Generated Copy</p>
+                            </div>
+                            <div class="metric-footer">
+                                <span>142 posts approved</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Split Row for Main Widgets -->
+                    <div class="dashboard-row">
+                        <!-- AI Insights Column -->
+                        <div class="dashboard-col flex-2">
+                            <div class="glass-panel widget-card">
+                                <div class="widget-header">
+                                    <div class="widget-title-container">
+                                        <i data-lucide="sparkles" class="text-accent animate-pulse"></i>
+                                        <h4>AI Recommendations & Insights</h4>
+                                    </div>
+                                    <span class="badge badge-accent">Daily Report</span>
+                                </div>
+                                <div class="widget-body">
+                                    <div class="insight-list">
+                                        <div class="insight-item">
+                                            <div class="insight-icon positive"><i data-lucide="arrow-up-right"></i></div>
+                                            <div class="insight-content">
+                                                <h5>Peak Engagement Opportunity</h5>
+                                                <p>Your LinkedIn followers are highly active on Tuesdays between 3:00 PM and 5:00 PM. Schedule your upcoming product post then to boost reach by up to 35%.</p>
+                                                <button class="btn btn-link btn-small creator-shortcut-btn" data-topic="Product launch announcement" data-platform="linkedin">Create LinkedIn Post</button>
+                                            </div>
+                                        </div>
+                                        <div class="insight-item">
+                                            <div class="insight-icon info"><i data-lucide="hash"></i></div>
+                                            <div class="insight-content">
+                                                <h5>Trending Hashtags in Your Niche</h5>
+                                                <p>The tag <span class="hash-tag">#GenerativeAI</span> and <span class="hash-tag">#ProductDesign</span> are experiencing a 40% surge in impressions. Integrate them into technology-focused content today.</p>
+                                                <button class="btn btn-link btn-small creator-shortcut-btn" data-topic="Generative AI design trends" data-hashtags="#GenerativeAI #ProductDesign">Use in Draft</button>
+                                            </div>
+                                        </div>
+                                        <div class="insight-item">
+                                            <div class="insight-icon alert"><i data-lucide="help-circle"></i></div>
+                                            <div class="insight-content">
+                                                <h5>Content Gap Detected</h5>
+                                                <p>You haven't posted visual content on Instagram in 5 days. Brand reach drops significantly after 4 days of inactivity. Let's draft a high-visual post.</p>
+                                                <button class="btn btn-link btn-small creator-shortcut-btn" data-topic="Behind the scenes in the office" data-platform="instagram">Generate Visual Post</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Queue Status Column -->
+                        <div class="dashboard-col flex-1">
+                            <div class="glass-panel widget-card">
+                                <div class="widget-header">
+                                    <div class="widget-title-container">
+                                        <i data-lucide="clock"></i>
+                                        <h4>Upcoming Queue</h4>
+                                    </div>
+                                    <a href="#calendar" class="view-all-link">View Calendar</a>
+                                </div>
+                                <div class="widget-body">
+                                    <div class="queue-list" id="dashboard-queue">
+                                        <!-- Will be dynamically populated by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. AI Creator View -->
+                <section id="view-creator" class="page-view hidden">
+                    <div class="creator-container">
+                        <!-- Creator Form Controls -->
+                        <div class="creator-form-panel glass-panel">
+                            <h3 class="panel-title"><i data-lucide="wand2" class="text-accent"></i> Core Specifications</h3>
+                            
+                            <div class="form-group">
+                                <label for="post-topic">What is your post about?</label>
+                                <textarea id="post-topic" rows="4" placeholder="e.g. Announcing our new feature release, showcasing speed improvements, 10x faster response time, launch discount code 'LAUNCH10'"></textarea>
+                                <div class="textarea-suggestions">
+                                    <button class="suggestion-tag">Product Announcement</button>
+                                    <button class="suggestion-tag">Educational Tips</button>
+                                    <button class="suggestion-tag">Hiring Notice</button>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label for="post-platform">Target Channel</label>
+                                    <select id="post-platform">
+                                        <option value="twitter">Twitter / X</option>
+                                        <option value="linkedin" selected>LinkedIn</option>
+                                        <option value="instagram">Instagram</option>
+                                    </select>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label for="post-tone">Tone of Voice</label>
+                                    <select id="post-tone">
+                                        <option value="professional" selected>Professional</option>
+                                        <option value="witty">Witty & Clever</option>
+                                        <option value="casual">Casual & Friendly</option>
+                                        <option value="bold">Bold & Confident</option>
+                                        <option value="analytical">Analytical & Direct</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label for="post-audience">Target Audience</label>
+                                    <select id="post-audience">
+                                        <option value="professionals" selected>Industry Professionals</option>
+                                        <option value="tech">Developers & Techies</option>
+                                        <option value="general">General Consumers</option>
+                                        <option value="creatives">Designers & Creatives</option>
+                                    </select>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label for="post-length">Length</label>
+                                    <div class="length-selector-container">
+                                        <input type="range" id="post-length" min="1" max="3" value="2" class="range-slider">
+                                        <div class="length-labels">
+                                            <span>Short</span>
+                                            <span>Medium</span>
+                                            <span>Long</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="toggle-group">
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <span class="toggle-title">Include Hashtags</span>
+                                        <span class="toggle-desc">Auto-append popular, high-engagement tags</span>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="toggle-hashtags" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <span class="toggle-title">Append Emojis</span>
+                                        <span class="toggle-desc">Enhance copy with contextual emoticons</span>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="toggle-emojis" checked>
+                                        <span class="slider-toggle"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-accent btn-full btn-large btn-with-icon" id="generate-post-btn">
+                                <i data-lucide="sparkles"></i>
+                                <span>Generate AI Draft</span>
+                            </button>
+                        </div>
+
+                        <!-- Right Panel: Preview and Editor -->
+                        <div class="creator-preview-panel">
+                            
+                            <!-- State 1: Generation Steps -->
+                            <div class="glass-panel workflow-loading hidden" id="creator-loading">
+                                <div class="spinner-container">
+                                    <div class="spinner-glow"></div>
+                                    <i data-lucide="brain" class="loading-icon animate-pulse text-accent"></i>
+                                </div>
+                                <h4>AI Engine Processing</h4>
+                                <p class="loading-status-text">Initializing parameters...</p>
+                                
+                                <div class="workflow-steps">
+                                    <div class="step-line" id="step-1"><span class="step-dot"></span><span>Analyzing audience resonance...</span></div>
+                                    <div class="step-line" id="step-2"><span class="step-dot"></span><span>Reviewing high-engagement formulas...</span></div>
+                                    <div class="step-line" id="step-3"><span class="step-dot"></span><span>Writing initial hooks and bodies...</span></div>
+                                    <div class="step-line" id="step-4"><span class="step-dot"></span><span>Refining for selected tone...</span></div>
+                                </div>
+                            </div>
+
+                            <!-- State 2: Editor Output & Mock View -->
+                            <div class="workspace-editor-container" id="creator-workspace">
+                                <div class="editor-tabs">
+                                    <button class="editor-tab active" data-opt="0">Draft Variant A</button>
+                                    <button class="editor-tab" data-opt="1">Draft Variant B</button>
+                                    <button class="editor-tab" data-opt="2">Draft Variant C</button>
+                                </div>
+                                
+                                <div class="glass-panel editor-card">
+                                    <div class="editor-card-header">
+                                        <span class="editor-badge"><i data-lucide="edit-3"></i> Editor</span>
+                                        <span class="char-count" id="editor-char-counter">0 chars</span>
+                                    </div>
+                                    <textarea id="editor-textarea" rows="6"></textarea>
+                                    
+                                    <div class="image-uploader-mock" id="image-uploader-box">
+                                        <div class="upload-mock-content">
+                                            <i data-lucide="image" class="upload-icon"></i>
+                                            <span>Add Media (Drag & Drop or click to add mock image)</span>
+                                        </div>
+                                        <div class="uploaded-image-preview hidden" id="preview-image-container">
+                                            <img src="" alt="Selected Media" id="preview-image-element">
+                                            <button class="remove-media-btn" id="remove-media-btn"><i data-lucide="x"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="editor-actions">
+                                        <button class="btn btn-secondary btn-with-icon" id="copy-clipboard-btn">
+                                            <i data-lucide="copy"></i>
+                                            <span>Copy</span>
+                                        </button>
+                                        <div class="action-buttons-group">
+                                            <button class="btn btn-secondary btn-with-icon" id="open-scheduler-btn">
+                                                <i data-lucide="calendar"></i>
+                                                <span>Schedule</span>
+                                            </button>
+                                            <button class="btn btn-accent btn-with-icon" id="publish-now-btn">
+                                                <i data-lucide="send"></i>
+                                                <span>Publish Now</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Feed Preview Replicas -->
+                                <div class="preview-card-wrapper">
+                                    <h4 class="preview-title">Live Channel Preview</h4>
+                                    
+                                    <!-- Twitter/X Preview Card -->
+                                    <div class="preview-card twitter hidden" id="preview-twitter">
+                                        <div class="preview-header">
+                                            <img src="/src/assets/mock_avatar.jpg" class="preview-avatar" alt="Avatar">
+                                            <div class="preview-header-details">
+                                                <div class="name-row">
+                                                    <span class="preview-displayname">Scribe Brand</span>
+                                                    <i data-lucide="badge-check" class="twitter-badge"></i>
+                                                    <span class="preview-username">@scribeai</span>
+                                                    <span class="preview-dot">•</span>
+                                                    <span class="preview-time">Just now</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="preview-body">
+                                            <p class="preview-text" id="twitter-preview-text">Post copy goes here...</p>
+                                            <div class="preview-media-holder hidden" id="twitter-media-holder">
+                                                <img src="" alt="Post Media" class="preview-post-img">
+                                            </div>
+                                        </div>
+                                        <div class="preview-footer">
+                                            <div class="footer-action"><i data-lucide="message-circle"></i><span>0</span></div>
+                                            <div class="footer-action"><i data-lucide="repeat"></i><span>0</span></div>
+                                            <div class="footer-action"><i data-lucide="heart"></i><span>0</span></div>
+                                            <div class="footer-action"><i data-lucide="bar-chart-2"></i><span>0</span></div>
+                                            <div class="footer-action"><i data-lucide="share"></i></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- LinkedIn Preview Card -->
+                                    <div class="preview-card linkedin" id="preview-linkedin">
+                                        <div class="preview-header">
+                                            <img src="/src/assets/mock_avatar.jpg" class="preview-avatar" alt="Avatar">
+                                            <div class="preview-header-details">
+                                                <div class="name-row">
+                                                    <span class="preview-displayname">Scribe Brand</span>
+                                                    <span class="preview-badge-linkedin">Premium</span>
+                                                </div>
+                                                <span class="preview-bio">15,402 followers • Sponsored</span>
+                                                <span class="preview-time">Just now • <i data-lucide="globe" class="globe-icon"></i></span>
+                                            </div>
+                                            <button class="preview-options"><i data-lucide="more-horizontal"></i></button>
+                                        </div>
+                                        <div class="preview-body">
+                                            <p class="preview-text" id="linkedin-preview-text">Post copy goes here...</p>
+                                            <div class="preview-media-holder hidden" id="linkedin-media-holder">
+                                                <img src="" alt="Post Media" class="preview-post-img">
+                                            </div>
+                                        </div>
+                                        <div class="preview-footer-linkedin">
+                                            <div class="social-stats">
+                                                <span class="react-icons">
+                                                    <span class="react-dot blue"><i data-lucide="thumbs-up"></i></span>
+                                                    <span class="react-dot red"><i data-lucide="heart"></i></span>
+                                                    <span class="react-dot yellow"><i data-lucide="lightbulb"></i></span>
+                                                </span>
+                                                <span class="likes-count">24 likes</span>
+                                            </div>
+                                            <div class="divider"></div>
+                                            <div class="linkedin-actions">
+                                                <button class="linkedin-btn"><i data-lucide="thumbs-up"></i><span>Like</span></button>
+                                                <button class="linkedin-btn"><i data-lucide="message-square"></i><span>Comment</span></button>
+                                                <button class="linkedin-btn"><i data-lucide="repeat"></i><span>Repost</span></button>
+                                                <button class="linkedin-btn"><i data-lucide="send"></i><span>Send</span></button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Instagram Preview Card -->
+                                    <div class="preview-card instagram hidden" id="preview-instagram">
+                                        <div class="preview-header">
+                                            <img src="/src/assets/mock_avatar.jpg" class="preview-avatar" alt="Avatar">
+                                            <div class="preview-header-details">
+                                                <span class="preview-displayname">scribeai</span>
+                                                <span class="preview-location">San Francisco, CA</span>
+                                            </div>
+                                            <button class="preview-options"><i data-lucide="more-horizontal"></i></button>
+                                        </div>
+                                        <div class="preview-instagram-media-holder">
+                                            <img src="/src/assets/mock_office_team.jpg" alt="Instagram Post Image" id="instagram-post-img">
+                                        </div>
+                                        <div class="preview-footer-instagram">
+                                            <div class="instagram-actions">
+                                                <div class="left-actions">
+                                                    <button class="ig-action-btn"><i data-lucide="heart"></i></button>
+                                                    <button class="ig-action-btn"><i data-lucide="message-circle"></i></button>
+                                                    <button class="ig-action-btn"><i data-lucide="send"></i></button>
+                                                </div>
+                                                <button class="ig-action-btn"><i data-lucide="bookmark"></i></button>
+                                            </div>
+                                            <div class="instagram-likes">Liked by <b>alexrivera</b> and <b>1,248 others</b></div>
+                                            <div class="instagram-caption">
+                                                <span class="caption-username">scribeai</span>
+                                                <span class="preview-text" id="instagram-preview-text">Post caption details...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Calendar View -->
+                <section id="view-calendar" class="page-view hidden">
+                    <div class="calendar-container glass-panel">
+                        <!-- Calendar Controls -->
+                        <div class="calendar-header-controls">
+                            <div class="month-selector">
+                                <button class="btn btn-secondary btn-icon" id="prev-month-btn"><i data-lucide="chevron-left"></i></button>
+                                <h3 id="calendar-month-title">July 2026</h3>
+                                <button class="btn btn-secondary btn-icon" id="next-month-btn"><i data-lucide="chevron-right"></i></button>
+                            </div>
+                            <div class="calendar-filters">
+                                <select id="calendar-platform-filter" class="form-select-small">
+                                    <option value="all">All Channels</option>
+                                    <option value="twitter">Twitter / X</option>
+                                    <option value="linkedin">LinkedIn</option>
+                                    <option value="instagram">Instagram</option>
+                                </select>
+                                <button class="btn btn-primary btn-with-icon" id="calendar-add-btn">
+                                    <i data-lucide="plus"></i>
+                                    <span>Schedule Post</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Days of Week labels -->
+                        <div class="calendar-days-labels">
+                            <span>Sun</span>
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+                        </div>
+
+                        <!-- Days grid -->
+                        <div class="calendar-days-grid" id="calendar-grid">
+                            <!-- Filled dynamically by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Analytics View -->
+                <section id="view-analytics" class="page-view hidden">
+                    <!-- Metrics Summary Row -->
+                    <div class="analytics-summary-cards">
+                        <div class="summary-card glass-panel">
+                            <span class="label">Impression Growth</span>
+                            <h4 class="value">245,820</h4>
+                            <span class="subtext positive"><i data-lucide="trending-up"></i> +14.2% this month</span>
+                        </div>
+                        <div class="summary-card glass-panel">
+                            <span class="label">Average Click Rate</span>
+                            <h4 class="value">3.24%</h4>
+                            <span class="subtext positive"><i data-lucide="trending-up"></i> +0.65% this month</span>
+                        </div>
+                        <div class="summary-card glass-panel">
+                            <span class="label">Conversions</span>
+                            <h4 class="value">1,824</h4>
+                            <span class="subtext positive"><i data-lucide="trending-up"></i> +18.9% this month</span>
+                        </div>
+                        <div class="summary-card glass-panel">
+                            <span class="label">Total Likes & Shares</span>
+                            <h4 class="value">14.8K</h4>
+                            <span class="subtext negative"><i data-lucide="trending-down"></i> -1.2% this week</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Graph and Distribution -->
+                    <div class="analytics-graphs-row">
+                        <!-- Chart Card -->
+                        <div class="glass-panel flex-2 widget-card">
+                            <div class="widget-header">
+                                <div class="widget-title-container">
+                                    <i data-lucide="line-chart" class="text-accent"></i>
+                                    <h4>Performance Over Time</h4>
+                                </div>
+                                <div class="graph-filters">
+                                    <button class="graph-filter-btn active" data-metric="engagement">Engagement</button>
+                                    <button class="graph-filter-btn" data-metric="followers">Followers</button>
+                                    <button class="graph-filter-btn" data-metric="impressions">Reach</button>
+                                    <div class="divider-vertical"></div>
+                                    <select class="form-select-small" id="analytics-timeframe">
+                                        <option value="7">Last 7 Days</option>
+                                        <option value="30" selected>Last 30 Days</option>
+                                        <option value="90">Last 90 Days</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="widget-body">
+                                <div class="chart-canvas-wrapper">
+                                    <canvas id="performance-chart" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Channel breakdown -->
+                        <div class="glass-panel flex-1 widget-card">
+                            <div class="widget-header">
+                                <div class="widget-title-container">
+                                    <i data-lucide="pie-chart" class="text-accent"></i>
+                                    <h4>Audience Share</h4>
+                                </div>
+                            </div>
+                            <div class="widget-body flex-center">
+                                <div class="chart-canvas-wrapper-pie">
+                                    <canvas id="audience-share-chart" height="220"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Table -->
+                    <div class="glass-panel table-card widget-card">
+                        <div class="widget-header">
+                            <div class="widget-title-container">
+                                <i data-lucide="table" class="text-accent"></i>
+                                <h4>Post Performance Analysis</h4>
+                            </div>
+                            <input type="text" placeholder="Search past posts..." class="form-input-small" id="post-table-search">
+                        </div>
+                        <div class="widget-body">
+                            <div class="table-responsive">
+                                <table class="analytics-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Post Content</th>
+                                            <th>Channel</th>
+                                            <th>Date Published</th>
+                                            <th>Engagement</th>
+                                            <th>Impressions</th>
+                                            <th>Clicks</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="analytics-table-body">
+                                        <!-- Filled dynamically by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Settings View -->
+                <section id="view-settings" class="page-view hidden">
+                    <div class="settings-grid">
+                        <!-- Left settings panel -->
+                        <div class="settings-column flex-2">
+                            <div class="glass-panel settings-card">
+                                <h4><i data-lucide="user" class="text-accent"></i> Brand Persona Settings</h4>
+                                <p class="section-desc">Train the ScribeAI generation engine on your custom business tone and keywords.</p>
+                                
+                                <div class="settings-form">
+                                    <div class="form-group">
+                                        <label for="settings-brand-name">Brand / Business Name</label>
+                                        <input type="text" id="settings-brand-name" class="form-control" value="Scribe Brand">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group flex-1">
+                                            <label for="settings-niche">Business Niche</label>
+                                            <input type="text" id="settings-niche" class="form-control" value="B2B SaaS, Generative AI Productivity Tools">
+                                        </div>
+                                        <div class="form-group flex-1">
+                                            <label for="settings-website">Website URL</label>
+                                            <input type="url" id="settings-website" class="form-control" value="https://scribeai.io">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="settings-guidelines">Brand Identity Guidelines</label>
+                                        <textarea id="settings-guidelines" rows="4" class="form-control" placeholder="Specify writing guidelines. e.g. Keep tech terminology accessible. Focus on productivity gains. Avoid jargon. Use passive voice sparingly."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Preferred Keywords (Separated by commas)</label>
+                                        <input type="text" id="settings-keywords" class="form-control" value="productivity, AI writing, workflow, speed, smart content, automation">
+                                    </div>
+                                    <button class="btn btn-accent" id="save-brand-settings-btn">Save Persona Settings</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right settings panel: channel connections -->
+                        <div class="settings-column flex-1">
+                            <div class="glass-panel settings-card">
+                                <h4><i data-lucide="link" class="text-accent"></i> Social Channels</h4>
+                                <p class="section-desc">Manage API connections to your active brand outlets.</p>
+                                
+                                <div class="channel-connection-list">
+                                    <div class="channel-connect-item">
+                                        <div class="channel-meta">
+                                            <div class="channel-icon-avatar linkedin"><i data-lucide="linkedin"></i></div>
+                                            <div class="channel-details">
+                                                <h6>LinkedIn</h6>
+                                                <span class="connected-username" id="status-lnk">Connected as @scribeai</span>
+                                            </div>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" id="conn-linkedin" checked>
+                                            <span class="slider-toggle"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="channel-connect-item">
+                                        <div class="channel-meta">
+                                            <div class="channel-icon-avatar twitter"><i data-lucide="twitter"></i></div>
+                                            <div class="channel-details">
+                                                <h6>Twitter / X</h6>
+                                                <span class="connected-username" id="status-twt">Connected as @scribeai</span>
+                                            </div>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" id="conn-twitter" checked>
+                                            <span class="slider-toggle"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="channel-connect-item">
+                                        <div class="channel-meta">
+                                            <div class="channel-icon-avatar instagram"><i data-lucide="instagram"></i></div>
+                                            <div class="channel-details">
+                                                <h6>Instagram</h6>
+                                                <span class="connected-username" id="status-ins">Connected as @scribeai</span>
+                                            </div>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" id="conn-instagram" checked>
+                                            <span class="slider-toggle"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="channel-connect-item disabled">
+                                        <div class="channel-meta">
+                                            <div class="channel-icon-avatar facebook"><i data-lucide="facebook"></i></div>
+                                            <div class="channel-details">
+                                                <h6>Facebook</h6>
+                                                <span class="connected-username text-muted">Disconnected</span>
+                                            </div>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" id="conn-facebook">
+                                            <span class="slider-toggle"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- 1. Scheduling Dialog Modal -->
+    <div class="modal-overlay hidden" id="schedule-modal">
+        <div class="modal-box glass-panel animate-scale-up">
+            <div class="modal-header">
+                <div class="header-title">
+                    <i data-lucide="calendar-clock" class="text-accent"></i>
+                    <h5>Schedule Social Post</h5>
+                </div>
+                <button class="btn btn-icon close-modal-btn" id="close-schedule-modal-btn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="schedule-date">Select Date</label>
+                    <input type="date" id="schedule-date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="schedule-time">Select Time (Local)</label>
+                    <input type="time" id="schedule-time" class="form-control" value="09:00">
+                </div>
+                <div class="modal-badge-info">
+                    <i data-lucide="info" class="text-info"></i>
+                    <span>This time corresponds to your peak viewer activity on this channel.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-schedule-btn">Cancel</button>
+                <button class="btn btn-accent" id="confirm-schedule-btn">Confirm & Schedule</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JavaScript script entry point -->
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
